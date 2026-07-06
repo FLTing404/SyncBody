@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-root: #f2f2f7;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #aeaeb2;
+  --separator: rgba(60, 60, 67, 0.08);
+  --fill-blue: #007aff;
+  --fill-green: #34c759;
+  --fill-red: #ff3b30;
+  --fill-orange: #ff9500;
+  --fill-purple: #af52de;
+  --fill-pink: #ff2d55;
+  --fill-yellow: #ffcc00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-root: #000000;
+    --bg-card: #1c1c1e;
+    --bg-glass: rgba(28, 28, 30, 0.78);
+    --text-primary: #f5f5f7;
+    --text-secondary: #98989d;
+    --text-tertiary: #636366;
+    --separator: rgba(84, 84, 88, 0.24);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-root);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* Scrollbar — thin & subtle */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-tertiary); border-radius: 99px; }
+
+/* Links */
+a { color: var(--fill-blue); text-decoration: none; }
+
+/* Chat message markdown */
+.chat-message h1, .chat-message h2 { font-weight: 600; margin: 0.5em 0 0.2em; letter-spacing: -0.02em; }
+.chat-message p { margin: 0 0 0.4em; }
+.chat-message ul, .chat-message ol { padding-left: 1.2em; margin: 0.3em 0; }
+.chat-message li { margin-bottom: 0.1em; }
+.chat-message code { font-size: 0.85em; background: rgba(0,0,0,0.05); padding: 0.1em 0.3em; border-radius: 4px; }
+.chat-message pre { background: var(--bg-card); padding: 0.8em; border-radius: 8px; overflow-x: auto; font-size: 0.85em; border: 1px solid var(--separator); }
+.chat-message table { width: 100%; border-collapse: collapse; margin: 0.5em 0; font-size: 0.9em; }
+.chat-message th, .chat-message td { border-bottom: 1px solid var(--separator); padding: 0.4em 0.6em; text-align: left; }
+.chat-message th { font-weight: 600; color: var(--text-secondary); }
+
+/* Animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-up 0.25s ease-out; }
+
+/* Typing dots */
+.typing-dot { display: inline-block; width: 5px; height: 5px; border-radius: 99px; background: var(--text-tertiary); animation: dot-bounce 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot-bounce {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}

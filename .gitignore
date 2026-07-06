@@ -1,0 +1,44 @@
+# ===== macOS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ===== Node =====
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# ===== Env =====
+.env
+!.env.example
+
+# ===== Data (large files) =====
+backend/data/raw/
+backend/data/processed/
+backend/data/sqlite/
+backend/data/chroma/
+
+# ===== Docker =====
+docker-compose.override.yml
+
+# ===== Claude =====
+.claude/
