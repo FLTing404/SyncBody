@@ -1,6 +1,7 @@
 "use client";
 
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface ChatBubbleProps {
   role: "user" | "assistant" | "system";
@@ -41,7 +42,7 @@ export function ChatBubble({ role, content, timestamp }: ChatBubbleProps) {
           <p className="whitespace-pre-wrap">{content}</p>
         ) : (
           <div className="chat-message prose-sm max-w-none">
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
           </div>
         )}
       </div>

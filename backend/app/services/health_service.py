@@ -318,3 +318,44 @@ class HealthService:
             calorie_balance=calorie_balance,
             charts=charts,
         )
+
+    # ========== Heatmap ==========
+
+    @staticmethod
+    def get_heatmap_data(user_id: str = "default", days: int = 365) -> dict:
+        """Return daily data-coverage scores for the heatmap."""
+        end = date.today()
+        start = end - timedelta(days=days - 1)
+
+        # Query each table for dates with >=1 record
+        def has_data(table: str, date_col: str = "date") -> set[str]:
+            rows = fetch_all(
+                f"SELECT DISTINCT {date_col} as d FROM {table} WHERE user_id = ? AND {date_col} >= ?",
+                (user_id, start.isoformat()),
+            )
+            return {r["d"] for r in rows}
+
+        steps_dates = has_data("daily_steps")
+        hr_dates = has_data("heart_rate")
+        sleep_dates = has_data("sleep_analysis")
+        energy_dates = has_data("energy_burned")
+        spo2_dates = has_data("oxygen_saturation")
+        workouts_dates = has_data("workouts")
+
+        data = []
+        current = start
+        while current <= end:
+            d = current.isoformat()
+            detail = {
+                "steps": d in steps_dates,
+                "heart_rate": d in hr_dates,
+                "sleep": d in sleep_dates,
+                "energy": d in energy_dates,
+                "spo2": d in spo2_dates,
+                "workouts": d in workouts_dates,
+            }
+            score = sum(1 for v in detail.values() if v)
+            data.append({"date": d, "score": score, **detail})
+            current += timedelta(days=1)
+
+        return {"data": data, "max_score": 6}

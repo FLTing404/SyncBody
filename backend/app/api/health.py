@@ -143,3 +143,9 @@ async def get_heart_rate_chart(user_id: str = Query("default"), days: int = Quer
 @router.get("/charts/calories")
 async def get_calorie_chart(user_id: str = Query("default"), days: int = Query(7, ge=1, le=90)):
     return svc.get_calorie_balance(user_id, days)
+
+
+@router.get("/heatmap")
+async def get_heatmap(user_id: str = Query("default"), days: int = Query(365, ge=7, le=730)):
+    """Daily data-coverage scores for the contribution-style heatmap"""
+    return svc.get_heatmap_data(user_id, days)

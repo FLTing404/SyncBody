@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { RefreshCw } from "lucide-react";
 import StatCard from "@/components/ui/StatCard";
 import { StepsChart, HeartRateChart, CaloriesChart, WeightTrendChart } from "@/components/dashboard/HealthCharts";
+import DataHeatmap from "@/components/dashboard/DataHeatmap";
 import { getDashboard } from "@/lib/api";
 import { useT } from "@/lib/i18n";
 import type { DashboardData } from "@/lib/api";
@@ -68,6 +69,11 @@ export default function DashboardPanel({ userId = "default" }: Props) {
         {/* Stats grid */}
         <div className="grid grid-cols-3 gap-2.5">
           {cards.map((c) => <StatCard key={c.label} {...c} />)}
+        </div>
+
+        {/* Heatmap */}
+        <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", boxShadow: "0 0.5px 2px rgba(0,0,0,0.04)" }}>
+          <DataHeatmap key={userId} userId={userId} />
         </div>
 
         {/* Charts */}

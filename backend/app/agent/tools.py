@@ -319,34 +319,33 @@ def check_plan_progress() -> str:
 
 @tool
 def analyze_sleep_quality(days: int = 7) -> str:
-    """分析最近的睡眠质量"""
+    """
+    Analyze sleep patterns. Call when the user asks about sleep quality, duration, or trends.
+    """
     uid = get_current_user()
-    start = (date.today() - timedelta(days=days - 1)).isoformat()
+    end = date.today()
+    start = end - timedelta(days=days - 1)
     rows = fetch_all(
-        """SELECT date, duration_min, sleep_quality
-           FROM sleep_analysis WHERE user_id = ? AND date >= ? ORDER BY date""",
-        (uid, start)
+        """SELECT date, SUM(duration_min) / 60.0 AS sleep_hours
+           FROM sleep_analysis
+           WHERE user_id = ? AND date BETWEEN ? AND ? AND duration_min > 0
+           GROUP BY date ORDER BY date""",
+        (uid, start.isoformat(), end.isoformat()),
     )
     if not rows:
-        return "暂无睡眠数据。请确保 Apple Watch 已记录睡眠数据。"
+        return "No sleep data found for this period. Make sure you wear your Apple Watch to bed with Sleep Tracking enabled."
 
-    durations = [r["duration_min"] for r in rows]
-    avg_duration = sum(durations) / len(durations)
-    avg_hours = avg_duration / 60
-
-    if avg_hours < 7:
-        advice = "⚠️ 平均睡眠不足7小时，建议提前30分钟上床，保持规律作息。"
-    elif avg_hours > 9:
-        advice = "⚠️ 睡眠时间偏长，可能影响代谢，建议控制在7-8小时。"
-    else:
-        advice = "✅ 睡眠时长在健康范围内，继续保持！"
+    hours = [r["sleep_hours"] for r in rows]
+    avg_hours = sum(hours) / len(hours)
+    min_hours = min(hours)
+    max_hours = max(hours)
 
     return (
-        f"😴 睡眠分析 (最近{days}天)\n"
+        f"Sleep analysis (last {len(hours)} days with data)\n"
         f"━━━━━━━━━━━━━━━━\n"
-        f"平均睡眠: {avg_hours:.1f} 小时\n"
-        f"最长: {max(durations)/60:.1f} 小时 | 最短: {min(durations)/60:.1f} 小时\n"
-        f"\n{advice}"
+        f"Average recorded duration: {avg_hours:.1f} hours\n"
+        f"Range: {min_hours:.1f} – {max_hours:.1f} hours\n"
+        f"Days tracked: {len(hours)}/{days}"
     )
 
 

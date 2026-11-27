@@ -195,7 +195,30 @@ export async function getTodayDiet() {
   return request("/health/diet");
 }
 
-// ========== 工具 ==========
+// ========== Heatmap ==========
+
+export interface HeatmapEntry {
+  date: string;
+  score: number;
+  steps: boolean;
+  heart_rate: boolean;
+  sleep: boolean;
+  energy: boolean;
+  spo2: boolean;
+  workouts: boolean;
+}
+
+export interface HeatmapData {
+  data: HeatmapEntry[];
+  max_score: number;
+}
+
+export async function getHeatmap(userId: string = "default", days: number = 365, signal?: AbortSignal): Promise<HeatmapData> {
+  const params = new URLSearchParams({ user_id: userId, days: String(days) });
+  return request<HeatmapData>(`/health/heatmap?${params}`, { signal });
+}
+
+// ========== Helpers ==========
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
